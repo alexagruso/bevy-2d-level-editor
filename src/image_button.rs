@@ -1,5 +1,6 @@
-use std::path::Path;
+use std::{collections::HashMap, path::Path};
 
+use bevy::prelude::*;
 use bevy_egui::egui::{self, Color32};
 
 use crate::textures::from_aseprite_tag;
@@ -56,4 +57,9 @@ impl egui::Widget for &ImageButton {
 
         response
     }
+}
+
+#[derive(Resource, Default, Deref, DerefMut)]
+pub struct ImageButtons {
+    buttons: HashMap<&'static str, ImageButton>,
 }
